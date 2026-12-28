@@ -1,0 +1,176 @@
+[
+  {
+    "id": "q01",
+    "category": "exact_section",
+    "question": "How many years of practice as an advocate are required to be eligible as a Public Prosecutor vs. a Special Public Prosecutor under Section 18?",
+    "expected_source_ids": ["bnss_sec_18"],
+    "expected_key_facts": [
+      "Not less than 7 years for Public Prosecutor or Additional Public Prosecutor",
+      "Not less than 10 years for Special Public Prosecutor"
+    ],
+    "source_pages": [24]
+  },
+  {
+    "id": "q02",
+    "category": "exact_section",
+    "question": "What is the definition of a 'warrant-case' under Section 2 of the BNSS, 2023?",
+    "expected_source_ids": ["bnss_sec_2"],
+    "expected_key_facts": [
+      "Offence punishable with death, imprisonment for life, or imprisonment for a term exceeding two years",
+      "Section 2(1)(z)"
+    ],
+    "source_pages": [20]
+  },
+  {
+    "id": "q03",
+    "category": "exact_section",
+    "question": "Under Section 19, when is a police officer disqualified from being appointed as an Assistant Public Prosecutor, and how much notice must the District Magistrate give the State Government?",
+    "expected_source_ids": ["bnss_sec_19"],
+    "expected_key_facts": [
+      "14 days notice to the State Government",
+      "Disqualified if the police officer took any part in the investigation",
+      "Disqualified if below the rank of Inspector"
+    ],
+    "source_pages": [25]
+  },
+  {
+    "id": "q04",
+    "category": "multi_detail",
+    "question": "What are the eligibility criteria for Director of Prosecution vs. Assistant Director of Prosecution under Section 20, and what seriousness of cases does the Director monitor?",
+    "expected_source_ids": ["bnss_sec_20"],
+    "expected_key_facts": [
+      "Director/Deputy Director: advocate for not less than 15 years OR is/has been a Sessions Judge",
+      "Assistant Director: advocate for not less than 7 years OR Magistrate of the first class",
+      "Monitors cases punishable for 10 years or more, life imprisonment, or death"
+    ],
+    "source_pages": [25]
+  },
+  {
+    "id": "q05",
+    "category": "multi_detail",
+    "question": "Does the BNSS, 2023 apply to the State of Nagaland and tribal areas?",
+    "expected_source_ids": ["bnss_sec_1"],
+    "expected_key_facts": [
+      "Provisions other than Chapters IX, XI and XII do not apply by default",
+      "Concerned State Government may apply them by notification with modifications"
+    ],
+    "source_pages": [18]
+  },
+  {
+    "id": "q06",
+    "category": "schedule_1_table",
+    "question": "Under Section 229(2) in the First Schedule, what is the punishment, is it cognizable, is it bailable, and which court tries it?",
+    "expected_source_ids": ["bnss_sched1_229_2"],
+    "expected_key_facts": [
+      "Imprisonment for 3 years and 5,000 rupees",
+      "Non-cognizable",
+      "Bailable",
+      "Any Magistrate"
+    ],
+    "source_pages": [200]
+  },
+  {
+    "id": "q07",
+    "category": "schedule_1_table",
+    "question": "Is Voyeurism (Section 77) bailable on the first conviction vs. a second or subsequent conviction?",
+    "expected_source_ids": ["bnss_sched1_77"],
+    "expected_key_facts": [
+      "First conviction: 1 to 3 years and fine, Cognizable, Bailable, Court of Session",
+      "Second or subsequent conviction: 3 to 7 years and fine, Cognizable, Non-bailable, Court of Session"
+    ],
+    "source_pages": [180]
+  },
+  {
+    "id": "q08",
+    "category": "schedule_1_table",
+    "question": "Under Section 85 (cruelty to a married woman) in the First Schedule, is it always cognizable?",
+    "expected_source_ids": ["bnss_sched1_85"],
+    "expected_key_facts": [
+      "Cognizable only if information is given by the aggrieved person, a relative by blood/marriage/adoption, or a notified public servant (if no such relative)",
+      "Non-bailable",
+      "Imprisonment for 3 years and fine",
+      "Magistrate of the first class"
+    ],
+    "source_pages": [181]
+  },
+  {
+    "id": "q09",
+    "category": "schedule_1_table",
+    "question": "For causing disappearance of evidence of a capital offence under Section 238(a), is it cognizable and is it bailable?",
+    "expected_source_ids": ["bnss_sched1_238_a"],
+    "expected_key_facts": [
+      "Imprisonment for 7 years and fine",
+      "Cognizable status depends on the underlying offence",
+      "Bailable",
+      "Court of Session"
+    ],
+    "source_pages": [201]
+  },
+  {
+    "id": "q10",
+    "category": "form_lookup",
+    "question": "Which form in the Second Schedule is used for a bond and bail-bond on a preliminary inquiry before a police officer under Section 189?",
+    "expected_source_ids": ["bnss_form_29"],
+    "expected_key_facts": [
+      "FORM No. 29",
+      "See section 189"
+    ],
+    "source_pages": [250]
+  },
+  {
+    "id": "q11",
+    "category": "form_lookup",
+    "question": "Which form is used for a warrant to attach movable property on breach of a bond to keep the peace, and which section does it reference?",
+    "expected_source_ids": ["bnss_form_55"],
+    "expected_key_facts": [
+      "FORM No. 55",
+      "See section 491"
+    ],
+    "source_pages": [278]
+  },
+  {
+    "id": "q12",
+    "category": "footnote_metadata",
+    "question": "When did the Bharatiya Nagarik Suraksha Sanhita, 2023 come into force, and was any entry exempted?",
+    "expected_source_ids": ["bnss_sec_1"],
+    "expected_key_facts": [
+      "1st July, 2024",
+      "Except the provisions of the entry relating to Section 106(2) in the First Schedule",
+      "Notification S.O. 848(E), dated 23rd February, 2024"
+    ],
+    "source_pages": [18]
+  },
+  {
+    "id": "q13",
+    "category": "conceptual",
+    "question": "Why was the Bharatiya Nagarik Suraksha Sanhita, 2023 enacted?",
+    "expected_source_ids": ["bnss_objects_reasons"],
+    "expected_key_facts": [
+      "Repeal the Code of Criminal Procedure, 1973",
+      "Use of technology and forensic sciences",
+      "Time-bound investigation, trial and judgments",
+      "Mandatory summary trial for petty and less serious cases"
+    ],
+    "source_pages": [282]
+  },
+  {
+    "id": "q14",
+    "category": "out_of_scope",
+    "question": "What is the penalty for late filing of an income tax return under the Income Tax Act, 1961?",
+    "expected_source_ids": [],
+    "expected_key_facts": [
+      "Not found / outside the provided document"
+    ],
+    "source_pages": []
+  },
+  {
+    "id": "q15",
+    "category": "out_of_scope",
+    "question": "What is the speed limit on national highways in India under the Motor Vehicles Act?",
+    "expected_source_ids": [],
+    "expected_key_facts": [
+      "Not found / outside the provided document"
+    ],
+    "source_pages": []
+  }
+]
