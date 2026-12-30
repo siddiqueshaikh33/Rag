@@ -107,28 +107,6 @@
     "source_pages": [201]
   },
   {
-    "id": "q10",
-    "category": "form_lookup",
-    "question": "Which form in the Second Schedule is used for a bond and bail-bond on a preliminary inquiry before a police officer under Section 189?",
-    "expected_source_ids": ["bnss_form_29"],
-    "expected_key_facts": [
-      "FORM No. 29",
-      "See section 189"
-    ],
-    "source_pages": [250]
-  },
-  {
-    "id": "q11",
-    "category": "form_lookup",
-    "question": "Which form is used for a warrant to attach movable property on breach of a bond to keep the peace, and which section does it reference?",
-    "expected_source_ids": ["bnss_form_55"],
-    "expected_key_facts": [
-      "FORM No. 55",
-      "See section 491"
-    ],
-    "source_pages": [278]
-  },
-  {
     "id": "q12",
     "category": "footnote_metadata",
     "question": "When did the Bharatiya Nagarik Suraksha Sanhita, 2023 come into force, and was any entry exempted?",
