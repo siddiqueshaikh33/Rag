@@ -9,7 +9,9 @@
 | Level | Change Made | Strict Recall@5 | Any-hit Recall@5 | Strict MRR | Answer Accuracy | Faithfulness | Citation / Refusal | Avg Latency | Decision |
 |---|---|---|---|---|---|---|---|---|---|
 | 2 | Baseline: fixed-size TXT (500w, 50w overlap) + Pinecone dense | **71.7%** (33/46) | 73.9% (34/46) | **0.4380** | pending LLM | pending LLM | pending LLM | 0.580s | Baseline |
-| 3 | Structured JSON chunks (section / row) | - | - | - | - | - | - | - | - |
+| 3A | Structured JSON chunks (`unsplit`, 973 docs) | 82.6% (38/46) | 91.3% (42/46) | 0.6815 | pending LLM | pending LLM | pending LLM | 0.421s | Superseded by 3B |
+| 3B | Structured JSON + clause split (`550w`, 996 docs) | 82.6% (38/46) | 91.3% (42/46) | 0.6953 | pending LLM | pending LLM | pending LLM | 0.739s | Superseded by 3C |
+| 3C | Structured JSON + `550w` split + Sec 2 per-def (`1,021` docs) | **89.1%** (41/46) | **97.8%** (45/46) | **0.7594** | pending LLM | pending LLM | pending LLM | **0.405s** | **KEEP (new best!)** |
 | 4A | Hybrid search (DIY BM25 + RRF) | - | - | - | - | - | - | - | - |
 | 4B | Hybrid search (Pinecone built-in BM25 + RRF) | - | - | - | - | - | - | - | - |
 | 5 | Metadata filter + Reranker | - | - | - | - | - | - | - | - |
@@ -60,3 +62,23 @@
   - Difficulty: easy `10/14 (71.4%)` | medium `15/20 (75.0%)` | hard `8/12 (66.7%)`.
 - **Key OOS finding (for Level 6):** Answerable min score = **`0.2206`** (`q02`) vs. OOS max score = **`0.4729`** (`q49`, IPC Section 420). Raw similarity score threshold **cannot** safely block hallucinations — Level 6 needs a strict grounded refusal prompt.
 - **Hypothesis for Level 3:** Switching from fixed-size 500-word TXT slices to structured JSON chunks (1 section / 1 row / 1 record per chunk, splitting oversized sections with header repeated) should eliminate orphan headers and jump `definition`, `conceptual`, `comparison`, and `Strict MRR`.
+
+### Level 3 — Structured JSON Chunks (Controlled A/B/C Experiments)
+- **Script:** `src/level3_index.py` (CLI flags `--namespace`, `--max-words`, `--split-defs`)
+- **Single variable changed vs. Level 2:** Chunking structure only (same `rag-system` index, `llama-text-embed-v2`, pure dense `EmbedQuery`, and exact 50q strict eval).
+- **Clean contextual headers** placed inside `chunk_text` (`BNSS 2023 | CHAPTER ... | Section X. Title (p. ...)`) so split chunks are never orphaned; clean display title in `title`.
+- **3A (`level3_json_unsplit`, `973` docs):** `71.7% → 82.6%` Strict Recall@5, `0.4380 → 0.6815` MRR. `paraphrase` (`50% → 100%`), `exact_section` (`87.5% → 100%`), `negation` (`50% → 100%`), `comparison` (`0% → 100%`, `HIT@4`).
+- **3B (`level3_json_split550`, `996` docs, `20` oversized sections split at `(1)/(a)/Explanation/Provided`):** Same Recall@5 (`82.6%`), **MRR up `0.6815 → 0.6953`** (`q43` Sec 359 jumped `#4 → #2`, `q18` `#2 → #1`, `q44` `#5 → #4`).
+- **3C (`level3c_json_defs`, `1,021` docs, `bnss_sec_2` split into `27` pure definition child chunks):**
+  - **Strict Recall@5:** `82.6% →` **`89.1%` (`41/46`)** (`+17.4%` vs. Level 2!)
+  - **Any-hit Recall@5:** `91.3% →` **`97.8%` (`45/46`)** (`+23.9%` vs. Level 2!)
+  - **Strict MRR:** `0.6953 →` **`0.7594`** (`+0.3214` vs. Level 2!)
+  - **`definition`:** `0/3 (0%)` → **`3/3 (100%)`** — **`q03`, `q04`, `q05` ALL jumped straight to `HIT@1`!** (`q03` score `0.5759`, `q04` `0.3549`, `q05` `0.4576`)
+  - **`easy`:** **`14/14 (100%)`** | **`medium`:** **`19/20 (95%)`** | **`hard`:** `8/12 (66.7%)`
+  - **Decision:** **KEEP 3C (`level3c_json_defs`)** as our new champion!
+- **Only 5 remaining misses out of 46 (targets for Levels 4–5):**
+  - **4 `PARTIAL` multi-section questions:** `q25` (missing `bnss_sec_285`), `q37` (missing `bnss_sched1_229_2`), `q38` (missing `bnss_sec_285`), `q39` (missing `bnss_sec_35`).
+  - **1 total `MISS`:** `q36` (`bnss_objects_reasons` — *"Why was the BNSS enacted?"*).
+- **OOS note:** Answerable min = `0.2875` (`q11`), OOS max = `0.4603` (`q49`, IPC Sec 420) — still overlaps, confirming Level 6 grounded refusal prompt is mandatory.
+- **Note for Level 6 (Parent-Child):** Because `bnss_sec_2` and `20` oversized sections are split into `_def_`/`_part` child chunks, Level 6 will look up the full parent record from `data/processed/bnss_2023.json` when answering.
+- **Future data upgrade noted:** `bnss_sec_359` (1,379w) contains two embedded compounding tables — parsing them into structured rows is a great v2 improvement.

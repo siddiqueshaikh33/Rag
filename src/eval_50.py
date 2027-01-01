@@ -38,8 +38,13 @@ def match_expected_ids(hit: dict, expected_ids: list[str], mode: str) -> set[str
     if mode == "json":
         doc_id = hit.get("_id", "")
         for eid in expected_ids:
-            # Exact ID or sub-chunk ID like "bnss_sec_2_part1"
-            if doc_id == eid or doc_id.startswith(f"{eid}_part"):
+            # Exact ID or child-chunk IDs like "bnss_sec_2_part1", "bnss_sec_2_def_b", "bnss_sec_2_sub2"
+            if (
+                doc_id == eid
+                or doc_id.startswith(f"{eid}_part")
+                or doc_id.startswith(f"{eid}_def_")
+                or doc_id.startswith(f"{eid}_sub")
+            ):
                 found.add(eid)
     else:
         text = hit.get("chunk_text", "")
