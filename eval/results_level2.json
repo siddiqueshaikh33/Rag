@@ -1,0 +1,175 @@
+{
+  "summary": {
+    "level": 2,
+    "namespace": "level2_txt_baseline",
+    "top_k": 5,
+    "answerable_questions": 11,
+    "recall_at_5": 0.7273,
+    "mrr": 0.6091,
+    "avg_latency_s": 0.642,
+    "oos_top_scores": [
+      0.4096,
+      0.3323
+    ],
+    "oos_max_score": 0.4096
+  },
+  "results": [
+    {
+      "id": "q01",
+      "category": "exact_section",
+      "question": "How many years of practice as an advocate are required to be eligible as a Public Prosecutor vs. a Special Public Prosecutor under Section 18?",
+      "expected_source_ids": [
+        "bnss_sec_18"
+      ],
+      "hit_rank": null,
+      "recall_at_5": 0,
+      "reciprocal_rank": 0.0,
+      "top_score": 0.6152,
+      "latency_s": 2.555
+    },
+    {
+      "id": "q02",
+      "category": "exact_section",
+      "question": "What is the definition of a 'warrant-case' under Section 2 of the BNSS, 2023?",
+      "expected_source_ids": [
+        "bnss_sec_2"
+      ],
+      "hit_rank": null,
+      "recall_at_5": 0,
+      "reciprocal_rank": 0.0,
+      "top_score": 0.4153,
+      "latency_s": 0.733
+    },
+    {
+      "id": "q03",
+      "category": "exact_section",
+      "question": "Under Section 19, when is a police officer disqualified from being appointed as an Assistant Public Prosecutor, and how much notice must the District Magistrate give the State Government?",
+      "expected_source_ids": [
+        "bnss_sec_19"
+      ],
+      "hit_rank": 1,
+      "recall_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "top_score": 0.5593,
+      "latency_s": 0.409
+    },
+    {
+      "id": "q04",
+      "category": "multi_detail",
+      "question": "What are the eligibility criteria for Director of Prosecution vs. Assistant Director of Prosecution under Section 20, and what seriousness of cases does the Director monitor?",
+      "expected_source_ids": [
+        "bnss_sec_20"
+      ],
+      "hit_rank": 2,
+      "recall_at_5": 1,
+      "reciprocal_rank": 0.5,
+      "top_score": 0.4037,
+      "latency_s": 0.411
+    },
+    {
+      "id": "q05",
+      "category": "multi_detail",
+      "question": "Does the BNSS, 2023 apply to the State of Nagaland and tribal areas?",
+      "expected_source_ids": [
+        "bnss_sec_1"
+      ],
+      "hit_rank": 1,
+      "recall_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "top_score": 0.4919,
+      "latency_s": 0.668
+    },
+    {
+      "id": "q06",
+      "category": "schedule_1_table",
+      "question": "Under Section 229(2) in the First Schedule, what is the punishment, is it cognizable, is it bailable, and which court tries it?",
+      "expected_source_ids": [
+        "bnss_sched1_229_2"
+      ],
+      "hit_rank": 5,
+      "recall_at_5": 1,
+      "reciprocal_rank": 0.2,
+      "top_score": 0.6217,
+      "latency_s": 0.371
+    },
+    {
+      "id": "q07",
+      "category": "schedule_1_table",
+      "question": "Is Voyeurism (Section 77) bailable on the first conviction vs. a second or subsequent conviction?",
+      "expected_source_ids": [
+        "bnss_sched1_77"
+      ],
+      "hit_rank": 1,
+      "recall_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "top_score": 0.4546,
+      "latency_s": 0.391
+    },
+    {
+      "id": "q08",
+      "category": "schedule_1_table",
+      "question": "Under Section 85 (cruelty to a married woman) in the First Schedule, is it always cognizable?",
+      "expected_source_ids": [
+        "bnss_sched1_85"
+      ],
+      "hit_rank": 1,
+      "recall_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "top_score": 0.5333,
+      "latency_s": 0.714
+    },
+    {
+      "id": "q09",
+      "category": "schedule_1_table",
+      "question": "For causing disappearance of evidence of a capital offence under Section 238(a), is it cognizable and is it bailable?",
+      "expected_source_ids": [
+        "bnss_sched1_238_a"
+      ],
+      "hit_rank": 1,
+      "recall_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "top_score": 0.5322,
+      "latency_s": 0.395
+    },
+    {
+      "id": "q12",
+      "category": "footnote_metadata",
+      "question": "When did the Bharatiya Nagarik Suraksha Sanhita, 2023 come into force, and was any entry exempted?",
+      "expected_source_ids": [
+        "bnss_sec_1"
+      ],
+      "hit_rank": 1,
+      "recall_at_5": 1,
+      "reciprocal_rank": 1.0,
+      "top_score": 0.5867,
+      "latency_s": 0.325
+    },
+    {
+      "id": "q13",
+      "category": "conceptual",
+      "question": "Why was the Bharatiya Nagarik Suraksha Sanhita, 2023 enacted?",
+      "expected_source_ids": [
+        "bnss_objects_reasons"
+      ],
+      "hit_rank": null,
+      "recall_at_5": 0,
+      "reciprocal_rank": 0.0,
+      "top_score": 0.6532,
+      "latency_s": 0.362
+    },
+    {
+      "id": "q14",
+      "category": "out_of_scope",
+      "question": "What is the penalty for late filing of an income tax return under the Income Tax Act, 1961?",
+      "top_score": 0.4096,
+      "latency_s": 0.491
+    },
+    {
+      "id": "q15",
+      "category": "out_of_scope",
+      "question": "What is the speed limit on national highways in India under the Motor Vehicles Act?",
+      "top_score": 0.3323,
+      "latency_s": 0.517
+    }
+  ]
+}

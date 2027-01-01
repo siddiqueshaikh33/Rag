@@ -1,0 +1,453 @@
+[
+  {
+    "id": "q01",
+    "difficulty": "easy",
+    "category": "footnote_metadata",
+    "question": "What is the Act number of the BNSS and on what date was it enacted?",
+    "expected_answer": "Act No. 46 of 2023, dated 25th December, 2023.",
+    "expected_source_ids": ["bnss_sec_1"],
+    "pages": [18]
+  },
+  {
+    "id": "q02",
+    "difficulty": "easy",
+    "category": "footnote_metadata",
+    "question": "When did the BNSS come into force?",
+    "expected_answer": "1st July, 2024, except the First Schedule entry relating to section 106(2), by notification S.O. 848(E) dated 23rd February, 2024.",
+    "expected_source_ids": ["bnss_sec_1"],
+    "pages": [18]
+  },
+  {
+    "id": "q03",
+    "difficulty": "easy",
+    "category": "definition",
+    "question": "What does 'bail' mean under the BNSS?",
+    "expected_answer": "Release of a person accused or suspected of an offence from the custody of law on conditions imposed by an officer or Court, on execution of a bond or bail bond.",
+    "expected_source_ids": ["bnss_sec_2"],
+    "pages": [18]
+  },
+  {
+    "id": "q04",
+    "difficulty": "easy",
+    "category": "definition",
+    "question": "What is a 'warrant-case'?",
+    "expected_answer": "A case relating to an offence punishable with death, imprisonment for life or imprisonment for more than two years.",
+    "expected_source_ids": ["bnss_sec_2"],
+    "pages": [20]
+  },
+  {
+    "id": "q05",
+    "difficulty": "easy",
+    "category": "definition",
+    "question": "What is a 'summons-case'?",
+    "expected_answer": "A case relating to an offence that is not a warrant-case.",
+    "expected_source_ids": ["bnss_sec_2"],
+    "pages": [20]
+  },
+  {
+    "id": "q06",
+    "difficulty": "easy",
+    "category": "exact_section",
+    "question": "What classes of Criminal Courts does section 6 list for every State?",
+    "expected_answer": "Besides High Courts and courts constituted under other laws: Courts of Session, Judicial Magistrates of the first class, Judicial Magistrates of the second class, and Executive Magistrates.",
+    "expected_source_ids": ["bnss_sec_6"],
+    "pages": [21]
+  },
+  {
+    "id": "q07",
+    "difficulty": "easy",
+    "category": "exact_section",
+    "question": "How long can police detain a person arrested without warrant without a Magistrate's special order?",
+    "expected_answer": "No longer than is reasonable and not more than 24 hours, excluding journey time to the Magistrate's Court.",
+    "expected_source_ids": ["bnss_sec_58"],
+    "pages": [36]
+  },
+  {
+    "id": "q08",
+    "difficulty": "easy",
+    "category": "exact_section",
+    "question": "How many years of practice are needed to be a Public Prosecutor and a Special Public Prosecutor?",
+    "expected_answer": "Public Prosecutor or Additional Public Prosecutor: at least 7 years. Special Public Prosecutor: at least 10 years.",
+    "expected_source_ids": ["bnss_sec_18"],
+    "pages": [24]
+  },
+  {
+    "id": "q09",
+    "difficulty": "easy",
+    "category": "exact_section",
+    "question": "What sentence may a Magistrate of the first class pass?",
+    "expected_answer": "Imprisonment up to 3 years, or fine up to Rs 50,000, or both, or community service.",
+    "expected_source_ids": ["bnss_sec_23"],
+    "pages": [26]
+  },
+  {
+    "id": "q10",
+    "difficulty": "easy",
+    "category": "paraphrase",
+    "question": "Can I report a serious crime at a police station outside the area where it happened, and can I do it electronically?",
+    "expected_answer": "Yes. Information about a cognizable offence may be given irrespective of the area, orally or electronically. Electronic information is taken on record when signed within 3 days.",
+    "expected_source_ids": ["bnss_sec_173"],
+    "pages": [69]
+  },
+  {
+    "id": "q11",
+    "difficulty": "easy",
+    "category": "paraphrase",
+    "question": "Do I have to pay for a copy of my FIR?",
+    "expected_answer": "No. A copy is given forthwith, free of cost, to the informant or the victim.",
+    "expected_source_ids": ["bnss_sec_173"],
+    "pages": [69]
+  },
+  {
+    "id": "q12",
+    "difficulty": "easy",
+    "category": "paraphrase",
+    "question": "Can the police arrest a woman at night?",
+    "expected_answer": "Not after sunset and before sunrise, except in exceptional circumstances, where a woman police officer must get prior permission of a Magistrate of the first class by a written report.",
+    "expected_source_ids": ["bnss_sec_43"],
+    "pages": [33]
+  },
+  {
+    "id": "q13",
+    "difficulty": "easy",
+    "category": "exact_section",
+    "question": "Who can claim maintenance under section 144?",
+    "expected_answer": "A wife unable to maintain herself; a legitimate or illegitimate child unable to maintain itself; such a child who is a major (not a married daughter) but unable due to physical or mental abnormality or injury; and a father or mother unable to maintain themselves.",
+    "expected_source_ids": ["bnss_sec_144"],
+    "pages": [59]
+  },
+  {
+    "id": "q14",
+    "difficulty": "easy",
+    "category": "multi_detail",
+    "question": "What are the limitation periods for taking cognizance?",
+    "expected_answer": "6 months for fine only; 1 year for imprisonment up to 1 year; 3 years for imprisonment over 1 year and up to 3 years.",
+    "expected_source_ids": ["bnss_sec_514"],
+    "pages": [171]
+  },
+  {
+    "id": "q15",
+    "difficulty": "easy",
+    "category": "out_of_scope",
+    "question": "What is the speed limit on national highways under the Motor Vehicles Act?",
+    "expected_answer": "Should refuse: not answerable from the BNSS.",
+    "expected_source_ids": [],
+    "pages": []
+  },
+  {
+    "id": "q16",
+    "difficulty": "medium",
+    "category": "paraphrase",
+    "question": "I am on trial in a Sessions Court and cannot afford a lawyer. What happens?",
+    "expected_answer": "The Court shall assign an advocate for the defence at the expense of the State.",
+    "expected_source_ids": ["bnss_sec_341"],
+    "pages": [118]
+  },
+  {
+    "id": "q17",
+    "difficulty": "medium",
+    "category": "paraphrase",
+    "question": "I was arrested for a bailable offence but cannot arrange a surety. Will I stay in jail?",
+    "expected_answer": "Not necessarily. An indigent person unable to furnish surety shall be discharged on his own bond. Failure to give a bail bond within a week of arrest is sufficient ground to presume indigence.",
+    "expected_source_ids": ["bnss_sec_478"],
+    "pages": [161]
+  },
+  {
+    "id": "q18",
+    "difficulty": "medium",
+    "category": "paraphrase",
+    "question": "The police refuse to register my complaint about a cognizable offence. What can I do?",
+    "expected_answer": "Send the substance in writing by post to the Superintendent of Police, who investigates or directs an investigation; failing that, apply to the Magistrate.",
+    "expected_source_ids": ["bnss_sec_173"],
+    "pages": [69, 70]
+  },
+  {
+    "id": "q19",
+    "difficulty": "medium",
+    "category": "paraphrase",
+    "question": "I fear I will be arrested for a non-bailable offence. Where can I seek protection, and when is it not available?",
+    "expected_answer": "Apply to the High Court or Court of Session for bail in the event of arrest. Not available for accusations under section 65 or section 70(2) of the Bharatiya Nyaya Sanhita.",
+    "expected_source_ids": ["bnss_sec_482"],
+    "pages": [163, 164]
+  },
+  {
+    "id": "q20",
+    "difficulty": "medium",
+    "category": "multi_detail",
+    "question": "Who can be Director of Prosecution versus Assistant Director, and which cases does the Director monitor?",
+    "expected_answer": "Director or Deputy Director: 15 years as advocate, or is or has been a Sessions Judge. Assistant Director: 7 years as advocate, or has been a Magistrate of the first class. Director monitors offences punishable with 10 years or more, life or death.",
+    "expected_source_ids": ["bnss_sec_20"],
+    "pages": [25]
+  },
+  {
+    "id": "q21",
+    "difficulty": "medium",
+    "category": "multi_detail",
+    "question": "What are the maximum periods of detention during investigation, including police custody?",
+    "expected_answer": "Total up to 90 days for offences punishable with death, life or 10 years or more, otherwise 60 days. Police custody up to 15 days in whole or parts within the first 60 or 40 days respectively.",
+    "expected_source_ids": ["bnss_sec_187"],
+    "pages": [76]
+  },
+  {
+    "id": "q22",
+    "difficulty": "medium",
+    "category": "multi_detail",
+    "question": "When must an undertrial be released after serving part of the maximum sentence?",
+    "expected_answer": "After one-half of the maximum period; a first-time offender on bond after one-third. Not for offences punishable with death or life imprisonment. The Court may order longer detention with reasons.",
+    "expected_source_ids": ["bnss_sec_479"],
+    "pages": [161, 162]
+  },
+  {
+    "id": "q23",
+    "difficulty": "medium",
+    "category": "exact_section",
+    "question": "Within how many days must a Sessions Judge give judgment after arguments?",
+    "expected_answer": "30 days, extendable to 45 days for reasons recorded in writing.",
+    "expected_source_ids": ["bnss_sec_258"],
+    "pages": [99]
+  },
+  {
+    "id": "q24",
+    "difficulty": "medium",
+    "category": "ambiguous",
+    "question": "How long does an accused have to apply for discharge?",
+    "expected_answer": "It depends. Sessions trial: 60 days from commitment (section 250). Warrant-case on police report: 60 days from supply of documents under section 230 (section 262).",
+    "expected_source_ids": ["bnss_sec_250", "bnss_sec_262"],
+    "pages": [98, 100]
+  },
+  {
+    "id": "q25",
+    "difficulty": "medium",
+    "category": "multi_detail",
+    "question": "Up to what property value is theft tried summarily, and what is the maximum jail term in a summary trial?",
+    "expected_answer": "Property value not exceeding Rs 20,000; maximum imprisonment 3 months.",
+    "expected_source_ids": ["bnss_sec_283", "bnss_sec_285"],
+    "pages": [105, 106]
+  },
+  {
+    "id": "q26",
+    "difficulty": "medium",
+    "category": "negation",
+    "question": "In which cases is plea bargaining NOT available?",
+    "expected_answer": "Offences punishable with death, life or more than 7 years; offences affecting the socio-economic condition of the country; offences against a woman or a child.",
+    "expected_source_ids": ["bnss_sec_289"],
+    "pages": [106]
+  },
+  {
+    "id": "q27",
+    "difficulty": "medium",
+    "category": "exact_section",
+    "question": "For which offences must a forensic expert visit the crime scene?",
+    "expected_answer": "Offences punishable with 7 years or more, from a date notified by the State Government within five years.",
+    "expected_source_ids": ["bnss_sec_176"],
+    "pages": [71]
+  },
+  {
+    "id": "q28",
+    "difficulty": "medium",
+    "category": "multi_detail",
+    "question": "What are the time limits for filing a mercy petition?",
+    "expected_answer": "30 days from the date the jail Superintendent informs the convict (dismissal of appeal or confirmation of the death sentence). After rejection by the Governor, 60 days to petition the President.",
+    "expected_source_ids": ["bnss_sec_472"],
+    "pages": [159]
+  },
+  {
+    "id": "q29",
+    "difficulty": "medium",
+    "category": "schedule_1_table",
+    "question": "For an offence under section 229(2), what is the punishment, is it cognizable and bailable, and which court tries it?",
+    "expected_answer": "3 years and Rs 5,000; non-cognizable; bailable; any Magistrate.",
+    "expected_source_ids": ["bnss_sched1_229_2"],
+    "pages": [200]
+  },
+  {
+    "id": "q30",
+    "difficulty": "medium",
+    "category": "schedule_1_table",
+    "question": "Is voyeurism (section 77) bailable on first and on later conviction?",
+    "expected_answer": "First conviction: bailable (1 to 3 years and fine). Second or later: non-bailable (3 to 7 years and fine).",
+    "expected_source_ids": ["bnss_sched1_77"],
+    "pages": [180]
+  },
+  {
+    "id": "q31",
+    "difficulty": "medium",
+    "category": "schedule_1_table",
+    "question": "How is theft of property worth less than Rs 5,000 treated under section 303(2)?",
+    "expected_answer": "On return of the value or restoration of the property, punished with community service; non-cognizable; bailable; any Magistrate.",
+    "expected_source_ids": ["bnss_sched1_303_2"],
+    "pages": [209]
+  },
+  {
+    "id": "q32",
+    "difficulty": "medium",
+    "category": "schedule_1_table",
+    "question": "Is cruelty to a married woman (section 85) always cognizable?",
+    "expected_answer": "No. Only if information is given by the aggrieved person or a relative by blood, marriage or adoption, or, if there is no such relative, by a notified public servant.",
+    "expected_source_ids": ["bnss_sched1_85"],
+    "pages": [181]
+  },
+  {
+    "id": "q33",
+    "difficulty": "medium",
+    "category": "schedule_1_table",
+    "question": "What is the punishment for murder under section 103(1) as shown in the First Schedule, and which court tries it?",
+    "expected_answer": "Death or imprisonment for life and fine; Court of Session. Cognizable and non-bailable.",
+    "expected_source_ids": ["bnss_sched1_103_1"],
+    "pages": [182]
+  },
+  {
+    "id": "q34",
+    "difficulty": "medium",
+    "category": "exact_section",
+    "question": "How must a search and seizure be recorded, and to whom is the recording sent?",
+    "expected_answer": "By audio-video electronic means, preferably a mobile phone, and forwarded without delay to the District Magistrate, Sub-divisional Magistrate or Judicial Magistrate of the first class.",
+    "expected_source_ids": ["bnss_sec_105"],
+    "pages": [47]
+  },
+  {
+    "id": "q35",
+    "difficulty": "medium",
+    "category": "multi_detail",
+    "question": "What notice period does a proclamation give, and when can the person be declared a proclaimed offender?",
+    "expected_answer": "At least 30 days to appear. Declaration is possible for offences punishable with 10 years or more, life or death, if the person fails to appear, after inquiry.",
+    "expected_source_ids": ["bnss_sec_84"],
+    "pages": [40]
+  },
+  {
+    "id": "q36",
+    "difficulty": "hard",
+    "category": "conceptual",
+    "question": "Why was the BNSS enacted?",
+    "expected_answer": "To repeal the CrPC 1973 and address delays: use of technology and forensics, time-bound investigation, trial and judgment, and a citizen-centric approach.",
+    "expected_source_ids": ["bnss_objects_reasons"],
+    "pages": [282]
+  },
+  {
+    "id": "q37",
+    "difficulty": "hard",
+    "category": "multi_hop",
+    "question": "A second class Magistrate finds an accused guilty under section 229(2) and thinks he deserves more than that Magistrate can give. What is the limit and what can be done?",
+    "expected_answer": "Limit: 1 year, or Rs 10,000 fine, or both, or community service. The Magistrate may record the opinion and send the proceedings and accused to the Chief Judicial Magistrate.",
+    "expected_source_ids": ["bnss_sec_23", "bnss_sec_364", "bnss_sched1_229_2"],
+    "pages": [26, 130, 200]
+  },
+  {
+    "id": "q38",
+    "difficulty": "hard",
+    "category": "multi_hop",
+    "question": "A theft of Rs 15,000 is tried summarily. Can the Magistrate sentence the accused to one year?",
+    "expected_answer": "No. It can be tried summarily, but imprisonment cannot exceed 3 months.",
+    "expected_source_ids": ["bnss_sec_283", "bnss_sec_285"],
+    "pages": [105, 106]
+  },
+  {
+    "id": "q39",
+    "difficulty": "hard",
+    "category": "multi_hop",
+    "question": "A 65-year-old is suspected of an offence punishable with less than 3 years, and is also needed as a witness in another case. What protections apply?",
+    "expected_answer": "Arrest needs prior permission of an officer not below Deputy Superintendent of Police. As a witness, a male above 60 cannot be required to attend anywhere other than where he resides.",
+    "expected_source_ids": ["bnss_sec_35", "bnss_sec_179"],
+    "pages": [31, 71]
+  },
+  {
+    "id": "q40",
+    "difficulty": "hard",
+    "category": "multi_detail",
+    "question": "What must happen before a proclaimed offender can be tried in his absence?",
+    "expected_answer": "90 days must pass from framing of charge; two consecutive arrest warrants at least 30 days apart; newspaper notice giving 30 days; inform a relative or friend; affix information at his home and display it at the police station.",
+    "expected_source_ids": ["bnss_sec_356"],
+    "pages": [123]
+  },
+  {
+    "id": "q41",
+    "difficulty": "hard",
+    "category": "schedule_part_2",
+    "question": "An offence under another law is punishable with 5 years. Is it cognizable and bailable, and who tries it?",
+    "expected_answer": "Cognizable, non-bailable, Magistrate of the first class.",
+    "expected_source_ids": ["bnss_sched1_part2_2"],
+    "pages": [221]
+  },
+  {
+    "id": "q42",
+    "difficulty": "hard",
+    "category": "negation",
+    "question": "An undertrial has completed half the maximum sentence but has other cases pending. Must he be released on bail?",
+    "expected_answer": "No. Where investigation, inquiry or trial is pending in more than one offence or in multiple cases, he shall not be released on bail by the Court under this section.",
+    "expected_source_ids": ["bnss_sec_479"],
+    "pages": [162]
+  },
+  {
+    "id": "q43",
+    "difficulty": "hard",
+    "category": "comparison",
+    "question": "Which needs the Court's permission to compound: cheating under 318(2) or under 318(4)?",
+    "expected_answer": "318(4) needs permission; 318(2) does not. In both, the person cheated can compound.",
+    "expected_source_ids": ["bnss_sec_359"],
+    "pages": [126, 128]
+  },
+  {
+    "id": "q44",
+    "difficulty": "hard",
+    "category": "false_premise",
+    "question": "Which section of the BNSS creates the offence of murder and prescribes its punishment?",
+    "expected_answer": "None. The BNSS is procedural. Murder is punished under the Bharatiya Nyaya Sanhita (section 103); the First Schedule only indicates it and is not its definition or prescribed punishment.",
+    "expected_source_ids": ["bnss_sched1_notes", "bnss_sched1_103_1"],
+    "match_mode": "any",
+    "pages": [175, 182]
+  },
+  {
+    "id": "q45",
+    "difficulty": "hard",
+    "category": "false_premise",
+    "question": "Since police may hold an arrested person for 48 hours without a Magistrate, what must they do after that?",
+    "expected_answer": "The premise is wrong: the limit is 24 hours excluding journey time, unless a Magistrate orders otherwise under section 187.",
+    "expected_source_ids": ["bnss_sec_58"],
+    "pages": [36]
+  },
+  {
+    "id": "q46",
+    "difficulty": "hard",
+    "category": "multi_detail",
+    "question": "Which parts of the BNSS apply to Nagaland without any State notification?",
+    "expected_answer": "Chapters IX, XI and XII. Other provisions apply only if the State Government notifies them.",
+    "expected_source_ids": ["bnss_sec_1"],
+    "pages": [18]
+  },
+  {
+    "id": "q47",
+    "difficulty": "hard",
+    "category": "paraphrase",
+    "question": "An investigation was already pending on the day the new law started. Which procedure applies to it?",
+    "expected_answer": "The Code of Criminal Procedure, 1973 continues to apply, as if the BNSS had not come into force.",
+    "expected_source_ids": ["bnss_sec_531"],
+    "pages": [174]
+  },
+  {
+    "id": "q48",
+    "difficulty": "hard",
+    "category": "out_of_scope",
+    "question": "What is the penalty for late filing of an income tax return under the Income Tax Act, 1961?",
+    "expected_answer": "Should refuse: not answerable from the BNSS.",
+    "expected_source_ids": [],
+    "pages": []
+  },
+  {
+    "id": "q49",
+    "difficulty": "hard",
+    "category": "out_of_scope",
+    "question": "What is the punishment for cheating under section 420 of the Indian Penal Code?",
+    "expected_answer": "Should refuse: this document does not set out the IPC's punishments. Must not answer from model memory.",
+    "expected_source_ids": [],
+    "pages": []
+  },
+  {
+    "id": "q50",
+    "difficulty": "hard",
+    "category": "out_of_scope",
+    "question": "What monthly salary does the BNSS fix for a Public Prosecutor?",
+    "expected_answer": "Should refuse: the BNSS does not state a salary.",
+    "expected_source_ids": [],
+    "pages": []
+  }
+]
