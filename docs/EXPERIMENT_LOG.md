@@ -12,9 +12,11 @@
 | 3A | Structured JSON chunks (`unsplit`, 973 docs) | 82.6% (38/46) | 91.3% (42/46) | 0.6815 | pending LLM | pending LLM | pending LLM | 0.421s | Superseded by 3B |
 | 3B | Structured JSON + clause split (`550w`, 996 docs) | 82.6% (38/46) | 91.3% (42/46) | 0.6953 | pending LLM | pending LLM | pending LLM | 0.739s | Superseded by 3C |
 | 3C | Structured JSON + `550w` split + Sec 2 per-def (`1,021` docs) | **89.1%** (41/46) | **97.8%** (45/46) | **0.7594** | pending LLM | pending LLM | pending LLM | **0.405s** | **KEEP (new best!)** |
-| 4A | Hybrid search (DIY BM25 + RRF) | - | - | - | - | - | - | - | - |
-| 4B | Hybrid search (Pinecone built-in BM25 + RRF) | - | - | - | - | - | - | - | - |
-| 5 | Metadata filter + Reranker | - | - | - | - | - | - | - | - |
+| 4A | Hybrid: DIY BM25 + RRF (`w=0.15` / `1.00`) | 84.8% / 78.3% | 91.3% / 84.8% | 0.7152 / 0.6783 | pending LLM | pending LLM | pending LLM | 0.513s | **REJECT** (worse than 3C) |
+| 4B | Hybrid: Pinecone built-in BM25 + RRF (`w=0.15` / `0.30` / `1.00`) | 82.6% / 78.3% / 76.1% | 89.1% / 84.8% / 82.6% | 0.6880 / 0.6609 / 0.6529 | pending LLM | pending LLM | pending LLM | 0.366s | **REJECT** (worse than 3C) |
+| 5A (`k=5`) | Vector top-20 + `bge-reranker-v2-m3` → Top-5 | **91.3%** (42/46) | 95.7% (44/46) | **0.7859** | pending LLM | pending LLM | pending LLM | 1.380s | Best `@5` |
+| 5A (`k=7`) | Vector top-20 + `bge-reranker-v2-m3` → **Top-7** (`@7`) | **93.5%** (43/46) | **97.8%** (45/46) | **0.7895** | pending LLM | pending LLM | pending LLM | 1.516s | **KEEP for Level 6!** |
+| 5B | Hybrid `w=0.15` top-20 + `bge-reranker-v2-m3` → Top-5 | 89.1% (41/46) | 93.5% (43/46) | 0.7851 | pending LLM | pending LLM | pending LLM | 1.332s | Reject (5A beats it) |
 | 6 | Grounded prompt + strict citations + refusal | - | - | - | - | - | - | - | - |
 
 ## Scoreboard — 13-Question Starter Set (`eval/questions.json`)
@@ -82,3 +84,42 @@
 - **OOS note:** Answerable min = `0.2875` (`q11`), OOS max = `0.4603` (`q49`, IPC Sec 420) — still overlaps, confirming Level 6 grounded refusal prompt is mandatory.
 - **Note for Level 6 (Parent-Child):** Because `bnss_sec_2` and `20` oversized sections are split into `_def_`/`_part` child chunks, Level 6 will look up the full parent record from `data/processed/bnss_2023.json` when answering.
 - **Future data upgrade noted:** `bnss_sec_359` (1,379w) contains two embedded compounding tables — parsing them into structured rows is a great v2 improvement.
+
+### Level 4 — Hybrid Search (4A DIY BM25 + RRF vs. 4B Pinecone Built-in BM25 + RRF)
+- **Tested on exact same `level3c_json_defs` (`1,021` docs) and exact same 50q strict eval.**
+- **4A (DIY Python BM25 with legal `229(2)` tokenizer + 2× title boost + weighted RRF; script removed after test, results kept in `eval/results_level4a_diy_hybrid_50.json`):**
+  - `w=0.00` (3C Pure Vector): **`89.1%` (41/46), MRR `0.7594`** 🏆
+  - `w=0.15`: `84.8%` (39/46), MRR `0.7152` (`+q25`, `-q10, q11, q26`)
+  - `w=0.25`: `82.6%` (38/46), MRR `0.6870` (`+q25`, `-q10, q11, q18, q26`)
+  - `w=0.35`: `80.4%` (37/46), MRR `0.6826` (`+q25`, `-q10, q11, q18, q26, q41`)
+  - `w=0.50`: `80.4%` (37/46), MRR `0.6837` (`+q25`, `-q10, q11, q18, q26, q41`)
+  - `w=0.70`: `80.4%` (37/46), MRR `0.6692` (`+q25`, `-q10, q11, q18, q26, q41`)
+  - `w=1.00`: `78.3%` (36/46), MRR `0.6783` (`+q25`, `-q01, q10, q11, q18, q26, q41`)
+- **4B (Pinecone v11 built-in `EmbedQuery` + `TextQuery(fields=["title", "chunk_text"])` + `RrfFusion`; script: `src/level4b_pinecone_hybrid.py`, results: `eval/results_level4b_w*.json`):**
+  - `w=0.15`: `82.6%` (38/46), Any-hit `89.1%` (41/46), MRR `0.6880`, Latency `0.366s`
+  - `w=0.30`: `78.3%` (36/46), Any-hit `84.8%` (39/46), MRR `0.6609`, Latency `0.360s`
+  - `w=1.00`: `76.1%` (35/46), Any-hit `82.6%` (38/46), MRR `0.6529`, Latency `0.457s`
+- **Key insights:**
+  - **Both 4A and 4B monotonically hurt Strict Recall@5 & MRR as BM25 weight increases** — noisy keyword matches on everyday words drown out `llama-text-embed-v2`'s strong paraphrase matches (`q10`, `q11`, `q18` on `bnss_sec_173`, `q26` on `bnss_sec_289`, `q41` on `part2_2`).
+  - **Our DIY BM25 actually beat Pinecone's built-in BM25 at every weight** (`78.3%` vs `76.1%` @ `w=1.0`, `84.8%` vs `82.6%` @ `w=0.15`) thanks to the legal-aware `229(2)` tokenizer + 2× title boost.
+- **Decision:** **REJECT global BM25 RRF**; keep **Level 3C (`level3c_json_defs`)** as champion! Next move: **Level 5 (Top-20 → Reranker + optional conditional exact-section boost)**.
+
+### Level 5 — Reranking (`bge-reranker-v2-m3` via Pinecone Inference)
+- **Script:** `src/level5_rerank_eval.py` (`--retriever vector|hybrid`, `candidate_k=20 → top_k=5`)
+- **5A (Vector top-20 → Reranker → Top-5; `eval/results_level5a_vec_rerank_50.json`):**
+  - **Strict Recall@5:** `89.1% →` **`91.3%` (`42/46`)** (`+19.6%` vs. Level 2!)
+  - **Any-hit Recall@5:** `95.7%` (`44/46`)
+  - **Strict MRR:** `0.7594 →` **`0.7859`** (`+0.3479` vs. Level 2!)
+  - **Avg Latency:** `1.380s` (`+0.975s` vs. Level 3C — cross-encoder tradeoff!)
+  - **Fixed vs. 3C:** `q25` (`PARTIAL → HIT@4`, `bnss_sec_285` rescued, `multi_detail` now **9/9 = 100%**!), `q37` (`PARTIAL → HIT@5`, **ALL 3 sections found** including `bnss_sched1_229_2`!).
+  - **Rank jumps to `#1`:** `q01` (`#3→#1`), `q10` (`#2→#1`), `q27` (`#2→#1`), `q43` (`#2→#1`), `q44` (`#5→#1`).
+  - **Only 4 misses left out of 46:** `q26` (slipped from `#5→MISS`), `q36` (acronym `"BNSS"`), `q38` (missing `bnss_sec_285`), `q39` (missing `bnss_sec_179` — reranker rescued `bnss_sec_35` instead!).
+  - **OOS rerank scores:** `q15=0.0274`, `q48=0.0110`, `q49=0.2930`, `q50=0.4324` (most real hits scored `0.88–0.998`, though `q11=0.0074` & `q16=0.0674` still confirm Level 6 LLM refusal prompt is needed!).
+- **5B (Hybrid `w=0.15` top-20 → Reranker → Top-5; `eval/results_level5b_hyb_rerank_50.json`):**
+  - `89.1%` (`41/46`), Any-hit `93.5%` (`43/46`), MRR `0.7851`, Latency `1.332s`.
+  - BM25 knocked `q11` out of the Top-20 pool before the reranker could see it → **5A cleanly beats 5B on every metric!**
+- **Decision:** **KEEP Level 5A (`Vector top-20 → bge-reranker-v2-m3`)** as new champion!
+- **5A with `top_k=7` (`eval/results_level5a_top7_50.json` — note: measured as `Recall@7`, not `@5`):**
+  - **Strict Recall@7:** **`93.5%` (`43/46`)** | **Any-hit Recall@7:** **`97.8%` (`45/46`)** | **Strict MRR:** **`0.7895`** | **Avg Latency:** `1.516s`
+  - **Rescued `q26`** (`bnss_sec_289`) at **`#6`** → **Easy: `14/14 (100%)`**, **Medium: `20/20 (100%)`**, **Hard: `9/12 (75%)`**!
+  - **11 out of 13 categories are now at `100%`!** Only **3** questions left (`q36` acronym `"BNSS"`, `q38` missing `bnss_sec_285`, `q39` missing `bnss_sec_179`).
